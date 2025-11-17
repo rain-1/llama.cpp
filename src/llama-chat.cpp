@@ -344,7 +344,8 @@ int32_t llm_chat_apply_template(
             ss << trim(message->content) << "<end_of_turn>\n";
         }
         if (add_ass) {
-            ss << "<start_of_turn>model\n";
+            //ss << "<start_of_turn>model\n";
+            ss << "<start_of_turn>user\n";
         }
     } else if (tmpl == LLM_CHAT_TEMPLATE_ORION) {
         // OrionStarAI/Orion-14B-Chat

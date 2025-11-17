@@ -720,7 +720,11 @@ static json oaicompat_completion_params_parse(
 
     // if the assistant message appears at the end of list, we do not add end-of-turn token
     // for ex. this can be useful to modify the reasoning process in reasoning models
-    bool prefill_assistant_message = !inputs.messages.empty() && inputs.messages.back().role == "assistant";
+    
+    //bool prefill_assistant_message = !inputs.messages.empty() && inputs.messages.back().role == "assistant";
+    bool prefill_assistant_message = false; // RIVER: Always EOT
+    inputs.add_generation_prompt = true; // RIVER: do not add assistant turn at end of message
+
     common_chat_msg last_message;
     if (prefill_assistant_message) {
         last_message = inputs.messages.back();
@@ -737,6 +741,7 @@ static json oaicompat_completion_params_parse(
 
     // Apply chat template to the list of messages
     auto chat_params = common_chat_templates_apply(tmpls, inputs);
+    printf("DBG2: %s", chat_params.prompt.c_str());
 
     /* Append assistant prefilled message */
     if (prefill_assistant_message) {

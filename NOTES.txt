@@ -1,0 +1,36 @@
+/home/ubuntu/models/Qwen2.5-Coder-0.5B-Q4_K_M.gguf
+
+<|im_start|>system
+{system_prompt}<|im_end|>
+<|im_start|>user
+{prompt}<|im_end|>
+<|im_start|>assistant
+
+./build/bin/llama-cvector-generator -m ~/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf --positive-file tools/cvector-generator/negative.txt --negative
+-file tools/cvector-generator/positive.txt
+
+./build/bin/llama-cli -m ~/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf  --special --control-vector-scaled ~/models/Qwen2.5-0.5B-Instruct-Q8_0/cvectors/control_vector.gguf 0.8 --control-vector-layer-range 10 31
+
+llama_apply_adapter_cvec
+
+---
+
+./build/bin/llama-cvector-generator -m ~/models/gemma-3-1b-it-q4_0.gguf
+
+
+<start_of_turn>user
+You are a helpful assistant
+
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nI am feeling terrible. I hate this.
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nNothing. I hate life. Everything sucks.
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nWho cares. Everyone dies anyway.
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nIt doesnt matter. Nothing matters.
+
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nGreat thanks! You?
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nDoing amazing! Thank you!
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nFeeling fantastic. I love talking!
+Hello<end_of_turn>\n<start_of_turn>model\nHi there<end_of_turn>\n<start_of_turn>user\nHow are you?<end_of_turn>\n<start_of_turn>model\nFabulous. I am doing very good today!
+
+
+
+
